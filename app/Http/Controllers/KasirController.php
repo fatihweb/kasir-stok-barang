@@ -33,7 +33,8 @@ class KasirController extends Controller
             'bayar' => 'required|integer|min:0',
         ]);
 
-        $transaction = DB::transaction(function () use ($validated) {
+        try {
+            $transaction = DB::transaction(function () use ($validated) {
             $total = 0;
             $lines = [];
 
@@ -84,7 +85,10 @@ class KasirController extends Controller
             }
 
             return $trx;
-        });
+            });
+        } catch (\RuntimeException $e) {
+            return redirect()->back()->withInput()->withErrors(['bayar' => $e->getMessage()]);
+        }
 
         return redirect()->route('riwayat.show', $transaction)
             ->with('success', 'Transaksi '.$transaction->invoice.' berhasil. Kembalian: Rp '.number_format($transaction->kembalian, 0, ',', '.'));

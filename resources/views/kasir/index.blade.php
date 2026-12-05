@@ -70,6 +70,15 @@ function hitung(){
   let kembali = metode === 'tunai' ? Math.max(0, bayar - total) : 0;
   document.getElementById('kembalianText').textContent = rupiah(kembali);
 }
+document.getElementById('formCheckout').addEventListener('submit', function(e){
+  let total = parseInt(this.dataset.total || '0');
+  let metode = document.getElementById('metode').value;
+  let bayar = parseInt(document.getElementById('bayar').value || '0');
+  if(metode === 'tunai' && bayar < total){
+    e.preventDefault();
+    alert('Uang bayar kurang dari total belanja. Total: ' + rupiah(total));
+  }
+});
 render();
 </script>
 @endpush
