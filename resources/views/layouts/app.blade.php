@@ -30,7 +30,7 @@
 @endif
 @yield('content')
 </main>
-<footer class="max-w-6xl mx-auto px-4 pb-6 text-center text-xs text-slate-500">Kasir &amp; Stok Barang — Laravel 11 + MySQL (Laragon)</footer>
+<footer class="max-w-6xl mx-auto px-4 pb-6 text-center text-xs text-slate-500">Kasir &amp; Stok Barang — di buat oleh fatih</footer>
 @stack('scripts')
 </body>
 </html>
